@@ -1,0 +1,251 @@
+/* ── list ── */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+
+ /* ── each list item ── */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 1.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            cursor: default;
+            position: relative;
+        }
+
+
+        .list-item:hover {
+            background: #ffffff;
+            border-color: rgba(42, 125, 225, 0.15);
+            box-shadow: 0 8px 24px rgba(42, 125, 225, 0.08);
+            transform: translateY(-1px);
+        }
+
+
+        /* ── icon wrapper ── */
+        .item-icon {
+            flex-shrink: 0;
+            width: 2.8rem;
+            height: 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            font-size: 1.3rem;
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+ .icon-blue {
+            background: linear-gradient(135deg, #2a7de1, #1a5fc7);
+        }
+        .icon-green {
+            background: linear-gradient(135deg, #1fc78a, #17a06e);
+        }
+        .icon-purple {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        .icon-orange {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .icon-red {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        .icon-teal {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+        }
+        .icon-pink {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+        }
+        .icon-indigo {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+        }
+
+
+         .item-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+
+        .item-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0b1a2b;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+        }
+
+
+        .item-title .highlight {
+            background: #fef9e7;
+            color: #b45309;
+            font-weight: 500;
+            font-size: 0.8rem;
+            padding: 0.05rem 0.6rem;
+            border-radius: 100px;
+            border: 1px solid #fde68a;
+        }
+
+
+        .item-title .highlight i {
+            margin-right: 0.2rem;
+            font-size: 0.7rem;
+        }
+
+
+        .item-desc {
+            font-size: 0.88rem;
+            color: #4b5e6f;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.6rem;
+        }
+        .item-desc .tag {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.04);
+            padding: 0.1rem 0.6rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2d4a5e;
+            letter-spacing: 0.02em;
+        }
+
+
+        .item-desc .tag i {
+            margin-right: 0.2rem;
+            font-size: 0.6rem;
+        }
+
+
+        /* ── badges (right side) ── */
+        .item-badges {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 0.25rem;
+        }
+
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+
+
+        .badge i {
+            font-size: 0.65rem;
+        }
+
+
+        .badge-count {
+            background: #eef2f6;
+            color: #1e3a5f;
+            border-color: rgba(0, 0, 0, 0.04);
+        }
+
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fcd34d;
+        }
+
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+
+        .badge-purple {
+            background: #ede9fe;
+            color: #5b21b6;
+            border-color: #c4b5fd;
+        }
+
+
+        .badge-pink {
+            background: #fce7f3;
+            color: #9d174d;
+            border-color: #f9a8d4;
+        }
+
+
+        .badge-outline {
+            background: transparent;
+            color: #2d4a5e;
+            border-color: #d1d9e0;
+        }
+
+
+        /* ── status dot (span) ── */
+        .status-dot {
+            display: inline-block;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            margin-right: 0.1rem;
+            flex-shrink: 0;
+        }
+
+
+        .status-dot.online {
+            background: #22c55e;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+        }
+        .status-dot.away {
+            background: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+        }
+        .status-dot.busy {
+            background: #ef4444;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
+        .status-dot.offline {
+            background: #94a3b8;
+            box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.2);
+        }
+

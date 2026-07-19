@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Portail Associatif</title>
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <meta name="description" content="Portal - Bootstrap 5 Admin Dashboard Template For Developers">
+    <meta name="author" content="Xiaoying Riley at 3rd Wave Media">    
+    <link rel="shortcut icon" href="favicon.ico">
+   
+    <!-- FontAwesome JS-->
+    <script defer src="/static/assets/dashboard/plugins/fontawesome/js/all.min.js"></script>
+   
+    <!-- App CSS -->  
+    <link id="theme-style" rel="stylesheet" href="/static/assets/dashboard/css/portal.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <style>
+      .myposition{
+        border-radius: 1.25rem;
+        border-color: #a7a7a5a6;
+        border-width: 1.9px;
+        border-style:solid;
+      }
+
+      .myspan{
+        font-size: 12px;
+      }
+    </style>
+</head>
+
+<body class="app">      
+    <header class="app-header fixed-top">                  
+        <div class="app-header-inner">  
+            <div class="container-fluid py-2">
+                <div class="app-header-content">
+                    <div class="row justify-content-between align-items-center">
+                   
+                    <div class="col-auto">
+                        <a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" role="img"><title>Menu</title><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg>
+                        </a>
+                    </div><!--//col-->
+                    <div class="search-mobile-trigger d-sm-none col">
+                        <i class="search-mobile-trigger-icon fa-solid fa-magnifying-glass"></i>
+                      </div><!--//col-->
+                   
+                <div class="app-search-box col">
+                        <form class="app-search-form" style="max-width: 100%">  
+                                    <input type="text" id="txtSearch" placeholder="Effectuer une recherche..." name="search" class="form-control search-input">
+                                    <button id="search" type="submit" class="btn search-btn btn-primary" value="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </form>
+                    </div><!--//app-search-box-->
+                </div><!--//row-->
+                </div><!--//app-header-content-->
+            </div><!--//container-fluid-->
+        </div><!--//app-header-inner-->
+
+
+        <div class="app-header-inner">  
+            <div class="container-fluid py-2">
+                <div class="app-header-content">
+                    <div class="row justify-content-between align-items-center">
+                   
+                    <!--div class="col-auto">
+                        <a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" role="img"><title>Menu</title><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg>
+                        </a>
+                    </div--><!--//col-->
+                    <div class="search-mobile-trigger d-sm-none col">
+                        <i class="search-mobile-trigger-icon fa-solid fa-magnifying-glass"></i>
+                      </div><!--//col-->
+                   
+                <div class="app-search-box col">
+                        <div class="row g-4 mb-4" >
+                    <div class="col-6 col-lg-3">
+                        <div class="app-card app-card-stat shadow-sm h-100 myposition">
+                            <div class="app-card-body p-3 p-lg-4">
+                                <h4 class="stats-type mb-1">Associations</h4>
+                                <div class="stats-figure">{{associations}}</div>
+                                <div class="stats-meta text-success">
+                                    Nombre total</div>
+                            </div><!--//app-card-body-->
+                            <a class="app-card-link-mask" href="#"></a>
+                        </div><!--//app-card-->
+                    </div><!--//col-->
+                   
+                    <div class="col-6 col-lg-3">
+                        <div class="app-card app-card-stat shadow-sm h-100 myposition">
+                            <div class="app-card-body p-3 p-lg-4">
+                                <h4 class="stats-type mb-1">Villes</h4>
+                                <div class="stats-figure">{{towns}}</div>
+                                <div class="stats-meta text-success">
+                                    Nombre de Villes </div>
+                            </div><!--//app-card-body-->
+                            <a class="app-card-link-mask" href="#"></a>
+                        </div><!--//app-card-->
+                    </div><!--//col-->
+                    <div class="col-6 col-lg-3">
+                        <div class="app-card app-card-stat shadow-sm h-100 myposition">
+                            <div class="app-card-body p-3 p-lg-4">
+                                <h4 class="stats-type mb-1">Dissolutions</h4>
+                                <div class="stats-figure">{{nonactives}}</div>
+                                <div class="stats-meta">
+                                    Non déclarées</div>
+                            </div><!--//app-card-body-->
+                            <a class="app-card-link-mask" href="#"></a>
+                        </div><!--//app-card-->
+                    </div><!--//col-->
+                    <div class="col-6 col-lg-3">
+                        <div class="app-card app-card-stat shadow-sm h-100 myposition">
+                            <div class="app-card-body p-3 p-lg-4">
+                                <h4 class="stats-type mb-1">Dissolutions</h4>
+                                <div class="stats-figure">{{actives}}</div>
+                                <div class="stats-meta">Déclarées</div>
+                            </div><!--//app-card-body-->
+                            <a class="app-card-link-mask" href="#"></a>
+                        </div><!--//app-card-->
+                    </div><!--//col-->
+                </div>
+                    </div><!--//app-search-box-->
+                </div><!--//row-->
+                </div><!--//app-header-content-->
+            </div><!--//container-fluid-->
+        </div><!--//app-header-inner-->
+        <div id="app-sidepanel" class="app-sidepanel">
+            <div id="sidepanel-drop" class="sidepanel-drop"></div>
+            <div class="sidepanel-inner d-flex flex-column">
+                <a href="#" id="sidepanel-close" class="sidepanel-close d-xl-none">&times;</a>
+                <div class="app-branding">
+                    <a class="app-logo" href="#"><img class="logo-icon me-2" src="/static/assets/images/portail.png" alt="logo"><span class="logo-text">PORTAIL ASSOCIATIF</span></a>
+   
+                </div><!--//app-branding-->  
+               
+                <nav id="app-nav-main" class="app-nav app-nav-main flex-grow-1">
+                   
+                </nav><!--//app-nav-->
+                <div class="app-sidepanel-footer">
+                    <nav class="app-nav app-nav-footer">
+                       
+                    </nav>
+                </div><!--//app-sidepanel-footer-->
+               
+            </div><!--//sidepanel-inner-->
+        </div><!--//app-sidepanel-->
+    </header><!--//app-header-->
+   
+    <div class="app-wrapper" style="margin-top:155px">
+       
+        <div class="app-content pt-3 p-md-3 p-lg-4">
+            <div class="container-py2">
+                <div class="position-relative mb-3">
+                    <!--div class="row g-3 justify-content-between">
+                        <!--div class="col-auto">
+                            <h1 class="app-page-title mb-0">Notifications</h1>
+                        </div-->
+
+
+              <!--div id="myLoader" style="display:none;">
+                  <div style="display:flex; justify-content:center;">
+                    <img src="/static/assets/images/loader.gif" style="width: 25px;" />
+                  </div>
+              </div>
+                    </div-->
+                </div>
+         <div id="resultList">
+
+
+         </div>
+          <div class="position-relative mb-3">
+                    <div class="row g-3 justify-content-between">
+                        <!--div class="col-auto">
+                            <h1 class="app-page-title mb-0">Notifications</h1>
+                        </div-->
+
+
+              <div id="myLoader" style="display:none;">
+                  <div style="display:flex; justify-content:center;">
+                    <img src="/static/assets/images/loader.gif" style="width: 25px;" />
+                  </div>
+              </div>
+                    </div>
+                </div>
+         <div id="moreElements">
+            <div id="clikForMoreElements" class="text-center mt-4"><a class="btn app-btn-secondary">Afficher</a></div>
+         </div>
+            </div><!--//container-fluid-->
+        </div>
+       
+        <footer class="app-footer">
+            <!--div class="container text-center py-3">
+            <small class="copyright">Designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="app-link" href="http://themes.3rdwavemedia.com" target="_blank">Xiaoying Riley</a> for developers</small>
+            </div-->
+        </footer><!--//app-footer-->
+       
+    </div><!--//app-wrapper-->                      
+
+
+ 
+    <!-- Javascript -->          
+    <script src="/static/assets/dashboard/plugins/popper.min.js"></script>
+    <script src="/static/assets/dashboard/plugins/bootstrap/js/bootstrap.min.js"></script>  
+   
+    <!-- Page Specific JS -->
+    <script src="/static/assets/dashboard/js/app.js"></script>
+
+
+    <script>
+      $(function(){
+        var offSet=-50;
+        var limit=50;
+        var decompte=0;
+
+        var buttonSearch=$("#search");
+        var clickMore=$("#clikForMoreElements");
+        var moreElements=$("#moreElements");
+
+        var myLoader=$("#myLoader");
+        myLoader.css("display","none");
+        moreElements.css("display","none");
+
+
+        buttonSearch.click(function(e){
+          console.log(e);
+          e.preventDefault();
+          myLoader.css("display","block");
+          clearFields();
+          sendSearch(limit,offSet);
+        });
+
+
+        //Afficher plus
+        clickMore.click(function(){
+            moreElements.css("display","none");
+            sendSearch(limit,decompte);
+        });
+
+
+        //Afficher le toast
+        function showToastMesage(message)
+        {
+            Toastify({
+                text: message,
+                duration: 3000,
+                destination: "https://github.com/apvarun/toastify-js",
+                newWindow: true,
+                close: true,
+                gravity: "bottom", // `top` or `bottom`
+                position: "center", // `left`, `center` or `right`
+                stopOnFocus: true, // Prevents dismissing of toast on hover
+                style: {
+                    background: "black",
+                },
+                onClick: function(){} // Callback after click
+                }).showToast();
+        }
+
+
+        //Fonction de recherche
+        function sendSearch(limit,offset){
+            var txt="%"+$("#txtSearch").val();
+            myLoader.css("display","block");
+            offset=offset+50;
+
+            fetch(`/api/users/mysearch/?q=${txt}&limit=${limit}&offset=${offset}`)
+                .then(response => response.json())
+                .then(data => {
+                    if(data[0].items.length!=0){
+                      console.log(data[0].items);
+                        renderResult(data[0].items);
+                        myLoader.css("display","none");
+                        moreElements.css("display","block");
+                        showToastMesage("Données affichées");
+                        console.log(decompte=data[1].offset);
+                    }
+                    else{
+                        showToastMesage("Aucun resultat disponible");
+                        myLoader.css("display","none");
+                        moreElements.css("display","none");
+                    }
+                }).catch(error=>{console.log(error)});
+        }
+
+
+        function renderResult(results)
+        {
+            var htmlResult=document.getElementById("resultList");
+            htmlResult.innerHTML+=results.map(result=>`
+            <div class="app-card app-card-notification shadow-sm mb-4">
+                <div class="app-card-header px-4 py-3">
+                    <div class="row g-3 align-items-center">
+                      <div class="col-12 col-lg-auto text-center text-lg-start">                                
+                            <img class="profile-image" src="static/assets/images/default_image.png" alt="">
+                      </div><!--//col-->
+                      <div class="col-12 col-lg-auto text-center text-lg-start">
+                        <div class="notification-type mb-2"><span class="badge bg-info">${result["commune"]}</span></div>
+                        <h4 class="notification-title mb-1">${result["titre"]}</h4>
+                       
+                        <ul class="notification-meta list-inline mb-0">
+                          <li class="list-inline-item">Adresse: <span class="badge bg-warning myspan">${result["adresse"]}</span></li>
+                          <li class="list-inline-item">|</li>
+                          <li class="list-inline-item">Code postal: <span class="badge bg-success myspan">${result["codepostal"]}</span></li>
+                          <li class="list-inline-item">|</li>
+                          <li class="list-inline-item">Création: <span class="badge bg-secondary myspan">${defaultInformation(result["date_created"])}</span></li>
+                          <li class="list-inline-item">|</li>
+                          <li class="list-inline-item">Etat: <span class='badge bg-danger myspan'>${defaultInformation(result["date_dissolution"])}</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                </div>
+                <div class="app-card-body p-4">
+                    <div class="notification-content">${formatObjet(result["objet"])}</div>
+                </div><!--//app-card-body-->
+                <div class="app-card-footer px-4 py-3">
+                  <a class="action-link" href="#">Observation: ${result["observation"]}
+                  </a>
+                </div>
+                    </div>
+            `).join();
+        }
+
+        
+        function clearFields(){
+            $("#resultList").html("");
+            moreElements.css("display","none");
+
+        }
+
+
+        //Default informations
+        function defaultInformation(message){
+            if(message=="0001-01-01")
+                return "Non défini";
+            return message;
+        }
+
+
+        //Formattage
+        function formatObjet(message){
+          if(message.length<=1)
+            return "Aucun objet défini";
+
+          return message;
+        }
+      });
+    </script>
+
+
+</body>
+</html>
+
+
+
+
+
